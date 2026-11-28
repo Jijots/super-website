@@ -1,23 +1,28 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CATEGORIES, projects } from "../data/projects";
+
+function ProjectStill({ project, index }) {
+  const images = [...new Set([project.cover, ...(project.stills ?? [])].filter(Boolean))];
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (images.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const delay = 3900 + ((index * 977 + project.slug.length * 181) % 2600);
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % images.length), delay);
+    return () => window.clearInterval(timer);
+  }, [images.length, index, project.slug]);
+
+  if (!images.length) return <div className="flex h-full items-center justify-center text-xs uppercase text-super-red/50">Stills coming soon</div>;
+  return images.map((src, i) => (
+    <img key={src} src={src} alt={i === active ? project.title : ""} className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000" style={{ opacity: i === active ? 1 : 0 }} loading="lazy" />
+  ));
+}
 
 // Geo's 2.0 artboard: a red rule grid, category label in the left gutter, and
 // the still and its title alternating sides row to row.
 function Row({ project, index }) {
   const imageFirst = index % 2 === 0;
-
-  const still = project.cover ? (
-    <img
-      src={project.cover}
-      alt={project.title}
-      className="h-full w-full object-cover"
-      loading="lazy"
-    />
-  ) : (
-    <div className="flex h-full w-full items-center justify-center px-4 text-center text-xs uppercase tracking-wide text-super-red/50">
-      Stills coming soon
-    </div>
-  );
 
   const caption = (
     <div className={`px-0 py-5 md:px-8 ${imageFirst ? "md:text-left" : "md:text-right"}`}>
@@ -33,7 +38,7 @@ function Row({ project, index }) {
 
   return (
     <div className="grid items-center border-b-2 border-super-red md:grid-cols-2">
-      <div className={`aspect-video border-super-red md:border-r-2 ${imageFirst ? "md:order-1" : "md:order-2 md:border-l-2 md:border-r-0"}`}>{still}</div>
+      <div className={`relative aspect-video overflow-hidden border-super-red md:border-r-2 ${imageFirst ? "md:order-1" : "md:order-2 md:border-l-2 md:border-r-0"}`}><ProjectStill project={project} index={index} /></div>
       <div className={imageFirst ? "md:order-2" : "md:order-1"}>{caption}</div>
     </div>
   );
@@ -81,12 +86,12 @@ export default function Projects() {
               )}
             </h2>
 
-            <div className="mt-4 border-t-2 border-super-red md:mt-0">
+            <div className="mt-4 border-x-2 border-t-2 border-super-red md:mt-0">
               {items.map((p, i) =>
                 p.pending ? (
                   <Row key={p.slug} project={p} index={i} />
                 ) : (
-                  <Link key={p.slug} to={`/projects/${p.slug}`} className="group block">
+                  <Link key={p.slug} to={`/projects/${p.slug}`} className="group block focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-super-red">
                     <Row project={p} index={i} />
                   </Link>
                 ),
@@ -95,6 +100,13 @@ export default function Projects() {
           </div>
         );
       })}
+
+      <div className="mt-24 overflow-hidden border-y-2 border-super-red py-10 text-center" aria-hidden="true">
+        <div className="grid grid-cols-3 gap-2 text-[clamp(1.4rem,6vw,5rem)] font-black uppercase leading-none tracking-tighter text-super-red md:grid-cols-5">
+          {Array.from({ length: 15 }, (_, i) => <span key={i} className={i === 7 ? "text-ink" : "opacity-25"}>SUPER!</span>)}
+        </div>
+        <p className="mt-6 text-xl font-bold uppercase tracking-[0.18em] text-super-red md:text-3xl">Create something super!</p>
+      </div>
     </section>
   );
 }

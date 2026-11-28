@@ -25,13 +25,13 @@ export default function SiteEditor({ doc, onChange, onStageFile }) {
     <div className="space-y-6">
       <Panel title="Contact">
         <p className="mb-4 text-xs text-ink/50">
-          This is the big link at the bottom of every page, so it is how most people will get in touch.
+          The contact form appears on the Services page. Set the correct recipient address before launch. Until then, visitors can use the social links.
         </p>
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Email address">
             <Input value={doc.contactEmail} onChange={set("contactEmail")} placeholder="hello@yourdomain" />
           </Field>
-          <Field label="Line above it">
+          <Field label="Line above the form">
             <Input value={doc.contactLabel} onChange={set("contactLabel")} placeholder="Let's work together" />
           </Field>
         </div>

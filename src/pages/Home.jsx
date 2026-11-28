@@ -1,5 +1,5 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { SERVICES } from "../data/services";
 import { projects } from "../data/projects";
 import { useInView } from "../hooks/useInView";
 import { useIntroDone } from "../context/IntroContext";
@@ -8,15 +8,22 @@ import DvdLogo from "../components/DvdLogo";
 
 export default function Home() {
   const introDone = useIntroDone();
+  const [showDvd, setShowDvd] = useState(false);
   const [aboutRef, aboutInView] = useInView();
   const [cardsRef, cardsInView] = useInView();
   const heroFilms = projects.filter((p) => p.cover);
+
+  useEffect(() => {
+    if (!introDone) return;
+    const timer = window.setTimeout(() => setShowDvd(true), 5600);
+    return () => window.clearTimeout(timer);
+  }, [introDone]);
 
   return (
     <>
       {/* Hero: the film stills carry the page, the title sits plainly in the
           middle, and the small lockup wanders over the top like a DVD logo. */}
-      {introDone && <DvdLogo />}
+      {introDone && showDvd && <DvdLogo />}
       <HeroShowcase films={heroFilms} />
 
       {/* About Section */}
@@ -94,28 +101,6 @@ export default function Home() {
             >
               {content}
             </p>
-          ))}
-        </div>
-      </section>
-
-      {/* Services row: one line, three columns, links into the Services tab */}
-      <section className="px-6 pb-24 md:px-10">
-        <div className="grid border-y-2 border-super-red md:grid-cols-3">
-          {SERVICES.map((service, i) => (
-            <Link
-              key={service.id}
-              to={`/services#${service.id}`}
-              className={`group px-0 py-6 transition-colors hover:bg-super-red/5 md:px-6 md:py-8 ${
-                i > 0 ? "border-t-2 border-super-red md:border-t-0 md:border-l-2" : ""
-              }`}
-            >
-              <span className="text-xl font-bold uppercase leading-tight tracking-tight text-super-red md:text-2xl">
-                {service.title}
-              </span>
-              <span className="mt-2 block text-xs uppercase tracking-wide text-ink/40 transition-colors group-hover:text-super-red">
-                Learn more
-              </span>
-            </Link>
           ))}
         </div>
       </section>

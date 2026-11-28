@@ -1,8 +1,9 @@
 import { Button, Field, Input, Panel, Textarea } from "./ui";
 import { slugify } from "./images";
+import PhotoPicker from "./PhotoPicker";
 
 // Short enough that everything is editable in place; no separate edit screen.
-export default function ServicesEditor({ doc, onChange }) {
+export default function ServicesEditor({ doc, onChange, onStageFile }) {
   const services = doc.services;
 
   const update = (i, key, value) =>
@@ -12,6 +13,7 @@ export default function ServicesEditor({ doc, onChange }) {
     });
 
   return (
+    <div className="space-y-6">
     <Panel
       title={`Services (${services.length})`}
       action={
@@ -25,8 +27,7 @@ export default function ServicesEditor({ doc, onChange }) {
       }
     >
       <p className="mb-5 text-xs text-ink/50">
-        These are the three columns on the Services page. If you leave the description empty the heading still
-        shows on its own, which looks fine, so there is no rush to fill them all at once.
+        These headings appear in the middle of the Services page. Descriptions are optional.
       </p>
 
       <div className="space-y-6">
@@ -71,5 +72,10 @@ export default function ServicesEditor({ doc, onChange }) {
         ))}
       </div>
     </Panel>
+    <Panel title="Services photos">
+      <p className="mb-4 text-xs text-ink/50">These photos float around the headings on desktop and swipe across the screen on mobile.</p>
+      <PhotoPicker paths={doc.photos ?? []} folder="services" prefix="photo" onStageFile={onStageFile} onChange={(photos) => onChange({ ...doc, photos })} width={1400} by="width" aspect="aspect-square" label="Add Services photos" />
+    </Panel>
+    </div>
   );
 }

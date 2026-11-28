@@ -125,8 +125,6 @@ export default function DvdLogo() {
       style={{
         color: CYCLE[colourIndex],
         opacity: ready ? 1 : 0,
-        // Reads over a pale section as well as a dark film still.
-        filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.4))",
       }}
       className="pointer-events-none fixed left-0 top-0 z-40 transition-opacity duration-700 will-change-transform"
     >

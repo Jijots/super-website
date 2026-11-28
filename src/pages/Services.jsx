@@ -1,32 +1,67 @@
-import { SERVICES } from "../data/services";
+import { useState } from "react";
+import { SERVICES, servicePhotos } from "../data/services";
+import { contactEmail, contactLabel, socials } from "../data/site";
 
-// Geo described this as a single row of three columns, like an Excel table,
-// naming the services Super! offers. The landing page links into it.
+const positions = [
+  "left-[3%] top-[6%] -rotate-6", "right-[5%] top-[4%] rotate-6",
+  "left-[12%] top-[32%] rotate-3", "right-[8%] top-[30%] -rotate-6",
+  "left-[3%] top-[62%] -rotate-3", "right-[13%] top-[60%] rotate-6",
+  "left-[26%] bottom-[3%] rotate-3", "right-[27%] bottom-[4%] -rotate-3",
+];
+
+function ContactForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("Project inquiry");
+  const [message, setMessage] = useState("");
+  const [notice, setNotice] = useState("");
+
+  function compose(event) {
+    event.preventDefault();
+    if (!contactEmail) {
+      setNotice("Email inquiries are being set up. Please reach us through our social links below for now.");
+      return;
+    }
+    const body = `${message}\n\nFrom: ${name}\nReply to: ${email}`;
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setNotice("Your email app should open with a draft. Please send it there to complete your inquiry.");
+  }
+
+  return (
+    <section className="mx-auto max-w-2xl px-6 pb-24 pt-16 md:pt-28" aria-labelledby="contact-title">
+      <h2 id="contact-title" className="text-center text-5xl font-black uppercase leading-none text-super-red md:text-7xl">Contact us</h2>
+      <p className="mt-5 text-center text-sm text-ink/60">{contactLabel}</p>
+      <form onSubmit={compose} className="mt-12 space-y-5">
+        <label className="block text-xs font-bold uppercase text-super-red">Full name<input required value={name} onChange={(e) => setName(e.target.value)} className="mt-2 block w-full rounded-none border-b-2 border-super-red bg-transparent px-1 py-3 text-base font-normal normal-case text-ink outline-none focus-visible:bg-super-red/5" /></label>
+        <label className="block text-xs font-bold uppercase text-super-red">Email<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-2 block w-full rounded-none border-b-2 border-super-red bg-transparent px-1 py-3 text-base font-normal normal-case text-ink outline-none focus-visible:bg-super-red/5" /></label>
+        <label className="block text-xs font-bold uppercase text-super-red">Subject<select value={subject} onChange={(e) => setSubject(e.target.value)} className="mt-2 block w-full rounded-none border-b-2 border-super-red bg-cream px-1 py-3 text-base font-normal normal-case text-ink outline-none"><option>Project inquiry</option><option>Creative development</option><option>Line production</option><option>International co-production</option><option>Other</option></select></label>
+        <label className="block text-xs font-bold uppercase text-super-red">Message<textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className="mt-2 block w-full rounded-none border-2 border-super-red bg-transparent p-3 text-base font-normal normal-case text-ink outline-none focus-visible:bg-super-red/5" /></label>
+        <button type="submit" className="border-2 border-super-red bg-super-red px-8 py-3 text-sm font-bold uppercase text-paper transition-colors hover:bg-transparent hover:text-super-red">{contactEmail ? "Open email draft" : "Contact details pending"}</button>
+        {notice && <p role="status" className="text-sm text-ink/70">{notice}</p>}
+      </form>
+      {!contactEmail && <div className="mt-7 flex flex-wrap gap-5 text-sm font-bold uppercase text-super-red">{socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer" className="underline underline-offset-4">{social.label}</a>)}</div>}
+    </section>
+  );
+}
+
 export default function Services() {
   return (
-    <section className="px-6 py-16 md:px-10">
-      <h1 className="text-5xl font-bold uppercase tracking-tight text-super-red md:text-7xl">What We Offer</h1>
-
-      <div className="mt-12 grid border-y-2 border-super-red md:grid-cols-3">
-        {SERVICES.map((service, i) => (
-          <div
-            key={service.id}
-            id={service.id}
-            className={`scroll-mt-28 px-0 py-8 md:px-8 md:py-12 ${
-              i > 0 ? "border-t-2 border-super-red md:border-t-0 md:border-l-2" : ""
-            }`}
-          >
-            <h2 className="text-2xl font-bold uppercase leading-tight tracking-tight text-super-red md:text-3xl">
-              {service.title}
-            </h2>
-            {/* No placeholder when there is no copy yet: three named services
-                read as deliberate, "copy coming soon" reads as unfinished. */}
-            {service.blurb && (
-              <p className="mt-4 text-base text-ink/70 md:text-lg">{service.blurb}</p>
-            )}
+    <div>
+      <section className="relative overflow-hidden border-b-2 border-super-red px-6 py-16 md:min-h-[55rem] md:px-10 md:py-28">
+        <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
+          {servicePhotos.map((src, index) => <img key={src} src={src} alt="" className={`service-float absolute h-36 w-48 border-4 border-paper object-cover shadow-xl lg:h-44 lg:w-56 ${positions[index % positions.length]}`} style={{ animationDelay: `${index * -1.7}s` }} loading="lazy" />)}
+        </div>
+        <div className="relative z-10 mx-auto w-fit max-w-lg text-center">
+          <h1 className="text-[clamp(3.5rem,8vw,7rem)] font-black uppercase leading-[0.9] tracking-[-0.08em] text-super-red">Super!<span className="mt-2 block text-[0.54em] tracking-[-0.04em]">Can do it all!</span></h1>
+          <div className="mt-12 space-y-7 md:mt-20">
+            {SERVICES.map((service) => <div key={service.id} id={service.id} className="scroll-mt-28"><h2 className="text-xl font-bold uppercase leading-tight text-super-red md:text-2xl">{service.title}</h2>{service.blurb && <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink/75 md:text-base">{service.blurb}</p>}</div>)}
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+        <div className="relative z-10 -mx-6 mt-12 flex snap-x gap-3 overflow-x-auto px-6 pb-3 md:hidden" aria-label="Super! in action">
+          {servicePhotos.map((src, index) => <img key={src} src={src} alt={`Super! production photo ${index + 1}`} className="aspect-square w-[65vw] max-w-72 shrink-0 snap-center object-cover" loading="lazy" />)}
+        </div>
+      </section>
+      <ContactForm />
+    </div>
   );
 }

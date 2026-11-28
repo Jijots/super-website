@@ -83,16 +83,16 @@ function TeamCard({ member }) {
 export default function Company() {
   return (
     <section className="py-16">
-      {/* On-set photos open the page, flush edge to edge. */}
-      <div className="grid grid-cols-2 md:grid-cols-4">
-        {btsPhotos.map((src, i) => (
-          <div
-            key={src}
-            className={`aspect-[4/3] overflow-hidden ${i === 0 ? "col-span-2 row-span-2 md:aspect-auto" : ""}`}
-          >
-            <img src={src} alt="" className="h-full w-full object-cover" loading={i < 4 ? "eager" : "lazy"} />
-          </div>
-        ))}
+      {/* A compact collage replaces the large, plain photo grid. Geo's own
+          paper lettering sits over the photographs. */}
+      <div className="company-collage relative mx-6 h-[18rem] overflow-hidden border-2 border-super-red md:mx-10 md:h-[34rem]">
+        <span className="absolute left-[4%] top-[7%] z-20 text-[clamp(2.5rem,9vw,9rem)] font-black uppercase leading-none tracking-[-0.08em] text-super-red">
+          Super!
+        </span>
+        <img src={btsPhotos[0]} alt="" className="absolute left-[4%] top-[42%] h-[50%] w-[35%] -rotate-6 object-cover shadow-lg md:left-[12%] md:top-[30%] md:h-[58%] md:w-[27%]" />
+        <img src={btsPhotos[3]} alt="" className="absolute left-[38%] top-[15%] h-[55%] w-[32%] rotate-6 object-cover shadow-lg md:left-[35%] md:top-[8%] md:h-[68%] md:w-[32%]" />
+        <img src={btsPhotos[5]} alt="" className="absolute right-[3%] top-[40%] h-[52%] w-[30%] -rotate-3 object-cover shadow-lg md:right-[6%] md:top-[32%] md:h-[60%] md:w-[28%]" />
+        <img src="/images/new-content/company-stickers.png" alt="" className="pointer-events-none absolute bottom-[-27%] right-[-5%] z-20 w-[58%] rotate-[-6deg] md:bottom-[-37%] md:right-[2%] md:w-[48%]" />
       </div>
 
       <h1 className="mt-16 max-w-4xl px-6 text-4xl font-bold uppercase leading-[1.05] tracking-tight text-super-red md:px-10 md:text-6xl">
@@ -123,6 +123,14 @@ export default function Company() {
           Collaborator list coming soon
         </p>
       )}
+
+      <div className="mt-24 overflow-hidden border-y-2 border-super-red py-8" aria-label="On set at Super!">
+        <div className="company-reel flex w-max gap-3 hover:[animation-play-state:paused]">
+          {[...btsPhotos, ...btsPhotos].map((src, i) => (
+            <img key={`${src}-${i}`} src={src} alt={i < btsPhotos.length ? `Super! on set ${i + 1}` : ""} className="aspect-square w-36 shrink-0 object-cover transition-transform duration-300 hover:scale-110 md:w-52" loading="lazy" />
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

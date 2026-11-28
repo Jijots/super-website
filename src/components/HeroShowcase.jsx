@@ -5,20 +5,21 @@ const FILM_MS = 5600;
 
 export default function HeroShowcase({ films }) {
   const [film, setFilm] = useState(0);
+  const slides = [{ slug: "super-intro", cover: "/images/new-content/cinema-super.jpg" }, ...films];
 
   // Cross-fade the films underneath the floating lockup.
   useEffect(() => {
-    if (films.length < 2) return;
+    if (slides.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setFilm((f) => (f + 1) % films.length), FILM_MS);
+    const id = setInterval(() => setFilm((f) => (f + 1) % slides.length), FILM_MS);
     return () => clearInterval(id);
-  }, [films.length]);
+  }, [slides.length]);
 
-  const current = films[film];
+  const current = slides[film];
 
   return (
     <div className="relative h-[78vh] min-h-[30rem] w-full overflow-hidden bg-ink">
-      {films.map((f, i) => (
+      {slides.map((f, i) => (
         <img
           key={f.slug}
           src={f.cover}
@@ -35,7 +36,11 @@ export default function HeroShowcase({ films }) {
 
       {/* The film, named plainly. Geo asked for normal Space Grotesk here, not
           the display face, so the lettering above stays the loud thing. */}
-      {current && (
+      {current?.slug === "super-intro" ? (
+        <span className="absolute bottom-8 left-6 text-xs font-bold uppercase tracking-[0.22em] text-paper md:left-10">
+          This is not AI
+        </span>
+      ) : current && (
         <div className="absolute inset-x-0 bottom-0 flex justify-center px-6 pb-[8%]">
           <Link
             to={`/projects/${current.slug}`}

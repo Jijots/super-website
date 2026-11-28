@@ -243,7 +243,7 @@ export default function AdminApp() {
             case "news":
               return <NewsEditor doc={doc} projects={docs.projects?.projects ?? []} onChange={onChange} />;
             case "services":
-              return <ServicesEditor doc={doc} onChange={onChange} />;
+              return <ServicesEditor doc={doc} onChange={onChange} onStageFile={stageFile} />;
             case "people":
               return <PeopleEditor doc={doc} onChange={onChange} onStageFile={stageFile} />;
             case "site":

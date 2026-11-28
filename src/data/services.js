@@ -2,3 +2,4 @@
 import data from "./services.json";
 
 export const SERVICES = data.services;
+export const servicePhotos = data.photos ?? [];

@@ -6,14 +6,24 @@
       "blurb": null
     },
     {
-      "id": "online",
-      "title": "Online",
+      "id": "line-production-services",
+      "title": "Line Production Services",
       "blurb": null
     },
     {
-      "id": "production-services",
-      "title": "Production Services",
+      "id": "international-co-productions",
+      "title": "International Co-productions",
       "blurb": null
     }
+  ],
+  "photos": [
+    "/images/new-content/on-set-crew.jpg",
+    "/images/new-content/creative-director.jpg",
+    "/images/new-content/crew-table.jpg",
+    "/images/new-content/post-production.jpg",
+    "/images/new-content/awards-night.jpg",
+    "/images/new-content/fallen-angel.jpg",
+    "/images/new-content/cinema-crowd.jpg",
+    "/images/new-content/patay-gutom-still.jpg"
   ]
 }
