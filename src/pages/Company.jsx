@@ -142,12 +142,20 @@ function OnSetArc({ photos }) {
 export default function Company() {
   return (
     <section className="py-16">
-      {/* A compact collage replaces the large, plain photo grid. Geo's own
-          paper lettering sits over the photographs. */}
-      <div className="company-collage relative mx-auto aspect-[1920/1018] w-full max-w-[1600px] overflow-hidden" aria-label="Create something Super! collage">
+      <div className="company-collage relative mx-auto hidden aspect-[1920/1018] w-full max-w-[1600px] overflow-hidden md:block" aria-label="Create something Super! collage">
+        <img src={btsPhotos[2]} alt="" className="absolute left-[55%] top-[16%] h-[31%] w-[15%] rotate-[-9deg] object-cover shadow-lg" style={{ zIndex: 5 }} />
+        <img src={btsPhotos[4]} alt="" className="absolute left-[73%] top-[47%] h-[30%] w-[15%] rotate-[8deg] object-cover shadow-lg" style={{ zIndex: 9 }} />
         {Array.from({ length: 6 }, (_, index) => (
-          <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain" />
+          <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain" style={{ zIndex: index * 2 + 2 }} />
         ))}
+      </div>
+      <div className="mx-auto max-w-sm px-5 md:hidden" aria-label="Create something Super! collage">
+        <img src="/images/new-content/company-create-mobile.png" alt="Create something" className="mx-auto mt-3 w-full" />
+        <div className="relative mt-2 h-64 overflow-hidden">
+          <img src={btsPhotos[2]} alt="" className="absolute left-[20%] top-[8%] z-[5] h-28 w-24 -rotate-6 object-cover" />
+          <img src={btsPhotos[4]} alt="" className="absolute right-[14%] bottom-[4%] z-[9] h-28 w-24 rotate-6 object-cover" />
+          {Array.from({ length: 6 }, (_, index) => index > 0 && <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute left-[-100%] top-[-2rem] w-[200%] max-w-none" style={{ zIndex: index * 2 + 2 }} />)}
+        </div>
       </div>
 
       <h1 className="mt-16 max-w-4xl px-6 text-4xl font-bold uppercase leading-[1.05] tracking-tight text-super-red md:px-10 md:text-6xl">

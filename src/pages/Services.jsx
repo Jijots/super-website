@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { SERVICES, servicePhotos } from "../data/services";
-import { contactEmail, socials } from "../data/site";
+import { contactEmail, contactLabel, socials } from "../data/site";
 
 const placements = [
   "left-[8%] top-[3%]", "right-[9%] top-[8%]", "left-[-3%] top-[29%]",
@@ -10,13 +10,43 @@ const placements = [
 
 const lettering = ["services-creative.png", "services-line.png", "services-international.png"];
 
-function ContactPanel() {
-  return <section className="relative z-10 mx-auto w-full max-w-[700px] px-6 pb-32 pt-12 text-center md:px-0" aria-labelledby="contact-title">
-    <h2 id="contact-title" className="text-4xl font-black uppercase tracking-tight text-super-red md:text-5xl">Contact us</h2>
-    <p className="mt-6 text-sm text-ink/70">Let’s make something together.</p>
-    <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-      {contactEmail && <a href={`mailto:${contactEmail}`} className="border border-super-red px-7 py-3 text-xs font-bold uppercase text-super-red transition-colors hover:bg-super-red hover:text-paper">Send an email</a>}
-      {socials.filter((item) => item.label === "Facebook" || item.label === "Instagram").map((item) => <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="border border-super-red px-7 py-3 text-xs font-bold uppercase text-super-red transition-colors hover:bg-super-red hover:text-paper">{item.label}</a>)}
+function ContactForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [attachment, setAttachment] = useState(null);
+  const [notice, setNotice] = useState("");
+
+  function compose(event) {
+    event.preventDefault();
+    const body = `${message}\n\nFrom: ${name}\nReply to: ${email}${attachment ? `\nAttachment to add: ${attachment.name}` : ""}`;
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setNotice(attachment ? "Your email app should open a draft. Please attach the selected file there, then send it." : "Your email app should open a draft. Please send it there to finish your inquiry.");
+  }
+
+  const field = "mt-1 block w-full rounded-none border border-super-red bg-transparent px-3 py-2.5 text-base font-normal normal-case text-ink outline-none focus-visible:ring-2 focus-visible:ring-super-red";
+
+  return <section className="relative z-10 mx-auto w-full max-w-[700px] px-6 pb-32 pt-12 md:px-0" aria-labelledby="contact-title">
+    <h2 id="contact-title" className="text-center text-4xl font-bold uppercase tracking-tight text-super-red md:text-5xl">Contact us</h2>
+    <p className="mt-3 text-center text-sm text-ink/70">{contactLabel}</p>
+    {!contactEmail && <p role="status" className="mx-auto mt-6 max-w-md text-center text-xs text-ink/65">The inquiry form will open when Super! confirms its contact address. You can reach the team through the links below.</p>}
+    <form onSubmit={compose} className="mt-10">
+      <fieldset disabled={!contactEmail} className="space-y-4 disabled:opacity-60">
+        <label className="block text-xs uppercase text-super-red">Full name<input required autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} className={field} /></label>
+        <label className="block text-xs uppercase text-super-red">E-mail<input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className={field} /></label>
+        <label className="block text-xs uppercase text-super-red">Subject<input required value={subject} onChange={(event) => setSubject(event.target.value)} className={field} /></label>
+        <label className="block text-xs uppercase text-super-red">Message<textarea required rows={6} value={message} onChange={(event) => setMessage(event.target.value)} className={field} /></label>
+        <div className="flex items-center justify-between gap-4">
+          <label className={`min-w-36 border border-super-red px-5 py-3 text-center text-xs uppercase text-super-red ${contactEmail ? "cursor-pointer hover:bg-super-red hover:text-paper" : "cursor-not-allowed"}`}>Attach file<input type="file" className="sr-only" onChange={(event) => setAttachment(event.target.files?.[0] ?? null)} /></label>
+          <button type="submit" className="min-w-36 border border-super-red px-7 py-3 text-xs uppercase text-super-red enabled:hover:bg-super-red enabled:hover:text-paper disabled:cursor-not-allowed">Send</button>
+        </div>
+        {attachment && <p className="text-xs text-ink/70">{attachment.name}. Please attach this file in your email app when the draft opens.</p>}
+      </fieldset>
+    </form>
+    {notice && <p role="status" className="mt-4 text-center text-xs text-ink/70">{notice}</p>}
+    <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+      {socials.filter((item) => item.label === "Facebook" || item.label === "Instagram").map((item) => <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="text-xs font-bold uppercase text-super-red underline underline-offset-4">{item.label}</a>)}
     </div>
   </section>;
 }
@@ -44,7 +74,7 @@ export default function Services() {
         </div>)}
         <span className="block h-24 w-px bg-super-red md:h-44" aria-hidden="true" />
       </div>
-      <ContactPanel />
+      <ContactForm />
     </section>
   </main>;
 }

@@ -196,3 +196,12 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .service-float { animation: none; }
 }
+
+@keyframes project-type-wave {
+  0%, 100% { letter-spacing: var(--base-space); transform: translateX(-1%); }
+  50% { letter-spacing: calc(var(--base-space) + 5px); transform: translateX(1%); }
+}
+.project-type-row { animation: project-type-wave 8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .project-type-row { animation: none; letter-spacing: var(--base-space); }
+}

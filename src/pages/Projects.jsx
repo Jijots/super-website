@@ -103,7 +103,7 @@ export default function Projects() {
 
       <div className="mt-24 overflow-hidden bg-[#e5eddc] py-8 text-center text-black" aria-hidden="true">
         {Array.from({ length: 20 }, (_, i) => (
-          <div key={i} className="whitespace-nowrap text-[clamp(0.82rem,1.8vw,1.65rem)] font-black uppercase leading-[1.3]" style={{ letterSpacing: `${Math.max(0, 14 - Math.abs(i - 10) * 1.6)}px`, transform: `translateX(${Math.sin(i * 0.55) * 22}px)` }}>
+          <div key={i} className="project-type-row whitespace-nowrap text-[clamp(0.82rem,1.8vw,1.65rem)] font-black uppercase leading-[1.3]" style={{ "--base-space": `${Math.max(0, 14 - Math.abs(i - 10) * 1.6)}px`, animationDelay: `${i * -0.26}s` }}>
             CREATE SOMETHING SUPER! CREATE SOMETHING SUPER! CREATE SOMETHING SUPER!
           </div>
         ))}
