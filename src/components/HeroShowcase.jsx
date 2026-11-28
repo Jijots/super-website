@@ -18,21 +18,21 @@ export default function HeroShowcase({ films }) {
   const current = slides[film];
 
   return (
-    <div className="relative h-[78vh] min-h-[30rem] w-full overflow-hidden bg-ink">
+    <div className="relative h-[62vh] min-h-[26rem] w-full overflow-hidden bg-ink md:h-[78vh] md:min-h-[30rem]">
       {slides.map((f, i) => (
-        <img
-          key={f.slug}
-          src={f.cover}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000"
-          style={{ opacity: i === film ? 1 : 0 }}
-          loading={i === 0 ? "eager" : "lazy"}
-        />
+        <div key={f.slug} className="absolute inset-0 transition-opacity duration-1000" style={{ opacity: i === film ? 1 : 0 }} aria-hidden="true">
+          {f.slug === "super-intro" && <img src={f.cover} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl" />}
+          <img
+            src={f.cover}
+            alt=""
+            className={`absolute inset-0 h-full w-full ${f.slug === "super-intro" ? "object-contain" : "object-cover"}`}
+            loading={i === 0 ? "eager" : "lazy"}
+          />
+        </div>
       ))}
 
       {/* Keeps the title and the lockup legible whatever the still is doing. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/15 to-black/70" />
+      <div className={`absolute inset-0 bg-gradient-to-b ${current?.slug === "super-intro" ? "from-black/10 via-transparent to-black/40" : "from-black/40 via-black/15 to-black/70"}`} />
 
       {/* The film, named plainly. Geo asked for normal Space Grotesk here, not
           the display face, so the lettering above stays the loud thing. */}
