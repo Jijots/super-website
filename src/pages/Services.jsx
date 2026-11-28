@@ -10,30 +10,14 @@ const placements = [
 
 const lettering = ["services-creative.png", "services-line.png", "services-international.png"];
 
-function ContactForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
-
-  function compose(event) {
-    event.preventDefault();
-    const body = `${message}\n\nFrom: ${name}\nReply to: ${email}`;
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }
-
-  return <section className="relative z-10 mx-auto w-full max-w-[700px] px-6 pb-32 pt-12 md:px-0" aria-labelledby="contact-title">
-    <h2 id="contact-title" className="text-center text-4xl font-black uppercase tracking-tight text-super-red md:text-5xl">Contact us</h2>
-    <form onSubmit={compose} className="mt-12 space-y-4">
-      <fieldset disabled={!contactEmail} className="space-y-4 disabled:opacity-70">
-        <label className="block text-xs uppercase text-super-red">Full name<input required value={name} onChange={(e) => setName(e.target.value)} className="mt-1 block h-11 w-full rounded-none border border-super-red bg-transparent px-3 text-base normal-case text-ink outline-none focus-visible:ring-2 focus-visible:ring-super-red" /></label>
-        <label className="block text-xs uppercase text-super-red">E-mail<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 block h-11 w-full rounded-none border border-super-red bg-transparent px-3 text-base normal-case text-ink outline-none focus-visible:ring-2 focus-visible:ring-super-red" /></label>
-        <label className="block text-xs uppercase text-super-red">Subject<input required value={subject} onChange={(e) => setSubject(e.target.value)} className="mt-1 block h-11 w-full rounded-none border border-super-red bg-transparent px-3 text-base normal-case text-ink outline-none focus-visible:ring-2 focus-visible:ring-super-red" /></label>
-        <label className="block text-xs uppercase text-super-red">Message<textarea required rows={7} value={message} onChange={(e) => setMessage(e.target.value)} className="mt-1 block w-full rounded-none border border-super-red bg-transparent p-3 text-base normal-case text-ink outline-none focus-visible:ring-2 focus-visible:ring-super-red" /></label>
-        <div className="flex justify-end"><button type="submit" className="min-w-36 border border-super-red px-6 py-3 text-xs uppercase text-super-red transition-colors enabled:hover:bg-super-red enabled:hover:text-paper disabled:cursor-not-allowed">Send</button></div>
-      </fieldset>
-    </form>
-    {!contactEmail && <div className="mt-7 text-center text-xs text-ink/70" role="status">Contact details pending. Reach Super! on {socials.filter((item) => item.label === "Facebook" || item.label === "Instagram").map((item, index) => <span key={item.label}>{index > 0 && " or "}<a href={item.href} target="_blank" rel="noreferrer" className="font-bold text-super-red underline">{item.label}</a></span>)}.</div>}
+function ContactPanel() {
+  return <section className="relative z-10 mx-auto w-full max-w-[700px] px-6 pb-32 pt-12 text-center md:px-0" aria-labelledby="contact-title">
+    <h2 id="contact-title" className="text-4xl font-black uppercase tracking-tight text-super-red md:text-5xl">Contact us</h2>
+    <p className="mt-6 text-sm text-ink/70">Let’s make something together.</p>
+    <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+      {contactEmail && <a href={`mailto:${contactEmail}`} className="border border-super-red px-7 py-3 text-xs font-bold uppercase text-super-red transition-colors hover:bg-super-red hover:text-paper">Send an email</a>}
+      {socials.filter((item) => item.label === "Facebook" || item.label === "Instagram").map((item) => <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="border border-super-red px-7 py-3 text-xs font-bold uppercase text-super-red transition-colors hover:bg-super-red hover:text-paper">{item.label}</a>)}
+    </div>
   </section>;
 }
 
@@ -60,7 +44,7 @@ export default function Services() {
         </div>)}
         <span className="block h-24 w-px bg-super-red md:h-44" aria-hidden="true" />
       </div>
-      <ContactForm />
+      <ContactPanel />
     </section>
   </main>;
 }
