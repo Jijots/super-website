@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SERVICES, servicePhotos } from "../data/services";
 import { contactEmail, contactLabel, socials } from "../data/site";
 
@@ -18,10 +18,6 @@ function ContactForm() {
 
   function compose(event) {
     event.preventDefault();
-    if (!contactEmail) {
-      setNotice("Email inquiries are being set up. Please reach us through our social links below for now.");
-      return;
-    }
     const body = `${message}\n\nFrom: ${name}\nReply to: ${email}`;
     window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setNotice("Your email app should open with a draft. Please send it there to complete your inquiry.");
@@ -31,20 +27,27 @@ function ContactForm() {
     <section className="mx-auto max-w-2xl px-6 pb-24 pt-16 md:pt-28" aria-labelledby="contact-title">
       <h2 id="contact-title" className="text-center text-5xl font-black uppercase leading-none text-super-red md:text-7xl">Contact us</h2>
       <p className="mt-5 text-center text-sm text-ink/60">{contactLabel}</p>
-      <form onSubmit={compose} className="mt-12 space-y-5">
+      {contactEmail ? <form onSubmit={compose} className="mt-12 space-y-5">
         <label className="block text-xs font-bold uppercase text-super-red">Full name<input required value={name} onChange={(e) => setName(e.target.value)} className="mt-2 block w-full rounded-none border-b-2 border-super-red bg-transparent px-1 py-3 text-base font-normal normal-case text-ink outline-none focus-visible:bg-super-red/5" /></label>
         <label className="block text-xs font-bold uppercase text-super-red">Email<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-2 block w-full rounded-none border-b-2 border-super-red bg-transparent px-1 py-3 text-base font-normal normal-case text-ink outline-none focus-visible:bg-super-red/5" /></label>
         <label className="block text-xs font-bold uppercase text-super-red">Subject<select value={subject} onChange={(e) => setSubject(e.target.value)} className="mt-2 block w-full rounded-none border-b-2 border-super-red bg-cream px-1 py-3 text-base font-normal normal-case text-ink outline-none"><option>Project inquiry</option><option>Creative development</option><option>Line production</option><option>International co-production</option><option>Other</option></select></label>
         <label className="block text-xs font-bold uppercase text-super-red">Message<textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} className="mt-2 block w-full rounded-none border-2 border-super-red bg-transparent p-3 text-base font-normal normal-case text-ink outline-none focus-visible:bg-super-red/5" /></label>
-        <button type="submit" className="border-2 border-super-red bg-super-red px-8 py-3 text-sm font-bold uppercase text-paper transition-colors hover:bg-transparent hover:text-super-red">{contactEmail ? "Open email draft" : "Contact details pending"}</button>
+        <button type="submit" className="border-2 border-super-red bg-super-red px-8 py-3 text-sm font-bold uppercase text-paper transition-colors hover:bg-transparent hover:text-super-red">Open email draft</button>
         {notice && <p role="status" className="text-sm text-ink/70">{notice}</p>}
-      </form>
-      {!contactEmail && <div className="mt-7 flex flex-wrap gap-5 text-sm font-bold uppercase text-super-red">{socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer" className="underline underline-offset-4">{social.label}</a>)}</div>}
+      </form> : <div className="mt-12 border-y-2 border-super-red py-10 text-center">
+        <p className="text-base text-ink/75">Have a project in mind? Send us a message.</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          {socials.filter((social) => social.label === "Facebook" || social.label === "Instagram").map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer" className="border-2 border-super-red bg-super-red px-5 py-3 text-sm font-bold uppercase text-paper transition-colors hover:bg-transparent hover:text-super-red">Message on {social.label}</a>)}
+        </div>
+      </div>}
     </section>
   );
 }
 
 export default function Services() {
+  const touchStartX = useRef(null);
+  const [touchShift, setTouchShift] = useState(0);
+
   return (
     <div>
       <section className="relative overflow-hidden border-b-2 border-super-red px-6 py-16 md:min-h-[55rem] md:px-10 md:py-28">
@@ -57,8 +60,8 @@ export default function Services() {
             {SERVICES.map((service) => <div key={service.id} id={service.id} className="scroll-mt-28"><h2 className="text-xl font-bold uppercase leading-tight text-super-red md:text-2xl">{service.title}</h2>{service.blurb && <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink/75 md:text-base">{service.blurb}</p>}</div>)}
           </div>
         </div>
-        <div className="relative z-10 -mx-6 mt-12 flex snap-x gap-3 overflow-x-auto px-6 pb-3 md:hidden" aria-label="Super! in action">
-          {servicePhotos.map((src, index) => <img key={src} src={src} alt={`Super! production photo ${index + 1}`} className="aspect-square w-[65vw] max-w-72 shrink-0 snap-center object-cover" loading="lazy" />)}
+        <div className="relative z-10 -mx-6 mt-12 flex snap-x gap-3 overflow-x-auto px-6 pb-5 pt-4 md:hidden" aria-label="Super! in action" onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchMove={(event) => { if (touchStartX.current === null) return; const delta = event.touches[0].clientX - touchStartX.current; setTouchShift(Math.max(-1, Math.min(1, delta / 80))); }} onTouchEnd={() => { touchStartX.current = null; setTouchShift(0); }}>
+          {servicePhotos.map((src, index) => <img key={src} src={src} alt={`Super! production photo ${index + 1}`} className="aspect-square w-[65vw] max-w-72 shrink-0 snap-center object-cover transition-transform duration-150" style={{ transform: `translateY(${(index % 2 ? -1 : 1) * touchShift * 12}px) rotate(${(index % 2 ? 1 : -1) * touchShift * 3}deg)` }} loading="lazy" />)}
         </div>
       </section>
       <ContactForm />

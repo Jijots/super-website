@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { btsPhotos, collaborators, companyIntro, team } from "../data/team";
 
 const PHOTO_MS = 3200;
@@ -80,6 +80,65 @@ function TeamCard({ member }) {
   );
 }
 
+function OnSetArc({ photos }) {
+  const stageRef = useRef(null);
+  const pausedRef = useRef(false);
+  const hoveredRef = useRef(-1);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !photos.length) return;
+    const cards = [...stage.querySelectorAll(".arc-card")];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame;
+    let last = 0;
+    let elapsed = 0;
+
+    function draw(now) {
+      if (last && !pausedRef.current) elapsed += Math.min(now - last, 50);
+      last = now;
+      const width = stage.clientWidth;
+      const mobile = width < 640;
+      const cardWidth = mobile ? 100 : 184;
+      const radiusX = Math.max(0, (width - cardWidth) / 2 - (mobile ? 8 : 24));
+      const centerY = mobile ? 155 : 230;
+      const rise = mobile ? 66 : 132;
+
+      cards.forEach((card, index) => {
+        // Each photo travels across the upper half of an ellipse. It fades at
+        // both edges, where it wraps around to begin the next pass.
+        const phase = ((index / cards.length) + elapsed / 36000) % 1;
+        const angle = phase * Math.PI;
+        const depth = Math.sin(angle);
+        const x = width / 2 + Math.cos(angle) * radiusX;
+        const y = centerY - depth * rise;
+        card.style.left = `${x}px`;
+        card.style.top = `${y}px`;
+        card.style.opacity = String(Math.min(1, depth * 2.4));
+        card.style.zIndex = String(hoveredRef.current === index ? 100 : Math.round(depth * 20));
+        card.style.transform = `translate(-50%, -50%) rotate(${(0.5 - phase) * 26}deg)`;
+      });
+      if (!reducedMotion.matches) frame = window.requestAnimationFrame(draw);
+    }
+
+    draw(0);
+    return () => window.cancelAnimationFrame(frame);
+  }, [photos]);
+
+  return (
+    <div className="mt-24 overflow-hidden border-y-2 border-super-red px-6 py-10 md:px-10" aria-label="On set at Super!">
+      <div ref={stageRef} className="relative mx-auto h-64 max-w-6xl md:h-[25rem]">
+        {photos.map((src, index) => (
+          <div key={src} className="arc-card absolute w-25 md:w-46" onMouseEnter={() => { pausedRef.current = true; hoveredRef.current = index; }} onMouseLeave={() => { pausedRef.current = false; hoveredRef.current = -1; }}>
+            <img src={src} alt={`Super! on set ${index + 1}`} className="arc-photo aspect-square w-full border-2 border-paper object-cover shadow-lg" loading="lazy" />
+          </div>
+        ))}
+        <p className="absolute inset-x-0 bottom-0 text-center text-sm font-bold uppercase tracking-[0.22em] text-super-red md:text-xl">Behind the scenes</p>
+      </div>
+    </div>
+  );
+}
+
 export default function Company() {
   return (
     <section className="py-16">
@@ -124,13 +183,7 @@ export default function Company() {
         </p>
       )}
 
-      <div className="mt-24 overflow-hidden border-y-2 border-super-red py-8" aria-label="On set at Super!">
-        <div className="company-reel flex w-max gap-3 hover:[animation-play-state:paused]">
-          {[...btsPhotos, ...btsPhotos].map((src, i) => (
-            <img key={`${src}-${i}`} src={src} alt={i < btsPhotos.length ? `Super! on set ${i + 1}` : ""} className="aspect-square w-36 shrink-0 object-cover transition-transform duration-300 hover:scale-110 md:w-52" loading="lazy" />
-          ))}
-        </div>
-      </div>
+      <OnSetArc photos={btsPhotos} />
     </section>
   );
 }

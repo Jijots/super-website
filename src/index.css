@@ -183,12 +183,10 @@ html {
   border-radius: 3px;
 }
 
-@keyframes company-reel {
-  to { transform: translateX(-50%); }
+@media (hover: hover) and (pointer: fine) {
+  .arc-card:hover .arc-photo { scale: 1.18; }
 }
-.company-reel {
-  animation: company-reel 55s linear infinite;
-}
+.arc-photo { transition: scale 300ms ease; }
 @keyframes service-float {
   50% { transform: translateY(-18px) rotate(2deg); }
 }
@@ -196,6 +194,5 @@ html {
   animation: service-float 7s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .company-reel { animation: none; }
   .service-float { animation: none; }
 }
