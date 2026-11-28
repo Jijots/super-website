@@ -101,11 +101,12 @@ export default function Projects() {
         );
       })}
 
-      <div className="mt-24 overflow-hidden border-y-2 border-super-red py-10 text-center" aria-hidden="true">
-        <div className="grid grid-cols-3 gap-2 text-[clamp(1.4rem,6vw,5rem)] font-black uppercase leading-none tracking-tighter text-super-red md:grid-cols-5">
-          {Array.from({ length: 15 }, (_, i) => <span key={i} className={i === 7 ? "text-ink" : "opacity-25"}>SUPER!</span>)}
-        </div>
-        <p className="mt-6 text-xl font-bold uppercase tracking-[0.18em] text-super-red md:text-3xl">Create something super!</p>
+      <div className="mt-24 overflow-hidden bg-[#e5eddc] py-8 text-center text-black" aria-hidden="true">
+        {Array.from({ length: 20 }, (_, i) => (
+          <div key={i} className="whitespace-nowrap text-[clamp(0.82rem,1.8vw,1.65rem)] font-black uppercase leading-[1.3]" style={{ letterSpacing: `${Math.max(0, 14 - Math.abs(i - 10) * 1.6)}px`, transform: `translateX(${Math.sin(i * 0.55) * 22}px)` }}>
+            CREATE SOMETHING SUPER! CREATE SOMETHING SUPER! CREATE SOMETHING SUPER!
+          </div>
+        ))}
       </div>
     </section>
   );

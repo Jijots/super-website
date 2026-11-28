@@ -126,11 +126,11 @@ function OnSetArc({ photos }) {
   }, [photos]);
 
   return (
-    <div className="mt-24 overflow-hidden border-y-2 border-super-red px-6 py-10 md:px-10" aria-label="On set at Super!">
+    <div className="mt-24 overflow-hidden px-2 py-10 md:px-10" aria-label="On set at Super!">
       <div ref={stageRef} className="relative mx-auto h-64 max-w-6xl md:h-[25rem]">
         {photos.map((src, index) => (
           <div key={src} className="arc-card absolute w-25 md:w-46" onMouseEnter={() => { pausedRef.current = true; hoveredRef.current = index; }} onMouseLeave={() => { pausedRef.current = false; hoveredRef.current = -1; }}>
-            <img src={src} alt={`Super! on set ${index + 1}`} className="arc-photo aspect-square w-full border-2 border-paper object-cover shadow-lg" loading="lazy" />
+            <img src={src} alt={`Super! on set ${index + 1}`} className="arc-photo aspect-square w-full object-cover shadow-lg" loading="lazy" />
           </div>
         ))}
         <p className="absolute inset-x-0 bottom-0 text-center text-sm font-bold uppercase tracking-[0.22em] text-super-red md:text-xl">Behind the scenes</p>
@@ -144,14 +144,10 @@ export default function Company() {
     <section className="py-16">
       {/* A compact collage replaces the large, plain photo grid. Geo's own
           paper lettering sits over the photographs. */}
-      <div className="company-collage relative mx-6 h-[18rem] overflow-hidden border-2 border-super-red md:mx-10 md:h-[34rem]">
-        <span className="absolute left-[4%] top-[7%] z-20 text-[clamp(2.5rem,9vw,9rem)] font-black uppercase leading-none tracking-[-0.08em] text-super-red">
-          Super!
-        </span>
-        <img src={btsPhotos[0]} alt="" className="absolute left-[4%] top-[42%] h-[50%] w-[35%] -rotate-6 object-cover shadow-lg md:left-[12%] md:top-[30%] md:h-[58%] md:w-[27%]" />
-        <img src={btsPhotos[3]} alt="" className="absolute left-[38%] top-[15%] h-[55%] w-[32%] rotate-6 object-cover shadow-lg md:left-[35%] md:top-[8%] md:h-[68%] md:w-[32%]" />
-        <img src={btsPhotos[5]} alt="" className="absolute right-[3%] top-[40%] h-[52%] w-[30%] -rotate-3 object-cover shadow-lg md:right-[6%] md:top-[32%] md:h-[60%] md:w-[28%]" />
-        <img src="/images/new-content/company-stickers.png" alt="" className="pointer-events-none absolute bottom-[-27%] right-[-5%] z-20 w-[58%] rotate-[-6deg] md:bottom-[-37%] md:right-[2%] md:w-[48%]" />
+      <div className="company-collage relative mx-auto aspect-[1920/1018] w-full max-w-[1600px] overflow-hidden" aria-label="Create something Super! collage">
+        {Array.from({ length: 6 }, (_, index) => (
+          <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain" />
+        ))}
       </div>
 
       <h1 className="mt-16 max-w-4xl px-6 text-4xl font-bold uppercase leading-[1.05] tracking-tight text-super-red md:px-10 md:text-6xl">

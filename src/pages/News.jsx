@@ -30,24 +30,22 @@ function NewsPhoto({ article, index }) {
 
 function NewsGridCard({ article, index }) {
   const hasPhoto = Boolean(filmBySlug[article.project]?.cover);
-  const imageCard = hasPhoto && index % 3 === 1;
+  const imageCard = hasPhoto && index % 2 === 1;
   return (
-    <a href={article.url} target="_blank" rel="noreferrer" className={`group relative flex min-h-72 flex-col overflow-hidden border border-super-red p-6 transition-colors hover:bg-super-red/5 ${imageCard ? "justify-end bg-ink" : ""}`}>
-      {imageCard && <><NewsPhoto article={article} index={index} /><div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" /></>}
-      <div className="relative z-10">
-        <p className={`text-xs uppercase tracking-wide ${imageCard ? "text-paper/80" : "text-super-red/70"}`}>{article.publication} / {new Date(article.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</p>
-        <h2 className={`mt-3 text-xl font-bold leading-tight ${imageCard ? "text-paper" : "text-super-red"}`}>{article.title}</h2>
-        {!imageCard && article.summary && <p className="mt-4 text-sm leading-relaxed text-ink/70">{article.summary}</p>}
-        <span className={`mt-6 inline-block text-xs font-bold uppercase tracking-wide ${imageCard ? "text-paper" : "text-super-red"}`}>Read article →</span>
-      </div>
+    <a href={article.url} target="_blank" rel="noreferrer" aria-label={`${article.title}, ${article.publication}`} className={`group relative flex aspect-square flex-col overflow-hidden border-r border-b border-super-red/70 transition-colors focus-visible:outline-4 focus-visible:outline-super-red ${imageCard ? "bg-ink" : "justify-between p-5 hover:bg-super-red/10 xl:p-7"}`}>
+      {imageCard ? <><NewsPhoto article={article} index={index} /><span className="absolute bottom-3 right-3 bg-super-red px-2 py-1 text-[10px] font-bold uppercase text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">Read article ↗</span></> : <>
+        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-super-red">{article.publication} / {new Date(article.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</p>
+        <h2 className="text-[clamp(1rem,1.65vw,1.8rem)] font-black uppercase leading-[1.05] tracking-tight text-super-red">{article.title}</h2>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-super-red">Read article ↗</span>
+      </>}
     </a>
   );
 }
 
 export default function News() {
   return (
-    <section className="py-16">
-      <h1 className="px-6 text-5xl font-bold uppercase tracking-tight text-super-red md:px-10 md:text-7xl">
+    <section className="py-16 md:py-0">
+      <h1 className="px-6 text-5xl font-bold uppercase tracking-tight text-super-red md:sr-only">
         News
       </h1>
 
@@ -55,8 +53,14 @@ export default function News() {
         <NewsCarousel items={news} />
       </div>
 
-      <div className="mx-10 mt-10 hidden border-l border-t border-super-red md:grid md:grid-cols-2 xl:grid-cols-3">
+      <div className="hidden bg-black px-8 pb-20 pt-16 md:block xl:px-16">
+        <div className="mb-8 flex items-start justify-between text-super-red">
+          <h2 className="font-display text-7xl leading-none xl:text-9xl">NEWS</h2>
+          <span className="pt-2 text-[10px] font-bold uppercase tracking-[0.2em]">Super! Entertainment / Press</span>
+        </div>
+        <div className="grid grid-cols-3 border-l border-t border-super-red/70">
         {news.map((article, index) => <NewsGridCard key={article.url} article={article} index={index} />)}
+        </div>
       </div>
 
       {/* Only shown once there are logos to show, so the page never carries an
