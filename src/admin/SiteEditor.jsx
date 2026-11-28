@@ -25,7 +25,7 @@ export default function SiteEditor({ doc, onChange, onStageFile }) {
     <div className="space-y-6">
       <Panel title="Contact">
         <p className="mb-4 text-xs text-ink/50">
-          Visitors can contact Super! through the social links until an email address is confirmed. After one is set, the Services page shows a form that opens a draft in their email app.
+          The Services page always shows the contact form layout. It stays disabled until a recipient address is confirmed; social links remain available. When an address is set, the form opens a draft in the visitor's email app.
         </p>
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Email address">
