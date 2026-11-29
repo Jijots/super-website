@@ -56,8 +56,8 @@ export default function Services() {
   const [shift, setShift] = useState(0);
   return <main className="overflow-hidden">
     <section className="relative mx-auto max-w-[1500px] px-4 pt-32 md:pt-48" onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }} onTouchMove={(event) => { if (touchStart.current === null) return; setShift(Math.max(-30, Math.min(30, (event.touches[0].clientX - touchStart.current) * 0.2))); }} onTouchEnd={() => { touchStart.current = null; setShift(0); }}>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[980px] md:h-[1550px]" aria-hidden="true">
-        {servicePhotos.map((src, index) => <img key={src} src={src} alt="" className={`service-float absolute h-18 w-14 object-cover md:h-40 md:w-32 ${placements[index % placements.length]}`} style={{ animationDelay: `${index * -1.9}s`, translate: `${index % 2 ? -shift : shift}px 0` }} loading="lazy" />)}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[980px] md:h-[1550px]" aria-hidden="true">
+        {servicePhotos.map((src, index) => <img key={src} src={src} alt="" className={`service-float absolute h-18 w-14 border-0 object-cover ring-0 md:h-40 md:w-32 ${placements[index % placements.length]}`} style={{ "--travel": index % 2 ? "max(-40vw, -500px)" : "min(40vw, 500px)", animationDelay: `${index * -2.7}s`, animationDuration: `${16 + index % 3 * 3}s`, translate: `${index % 2 ? -shift : shift}px 0` }} loading="lazy" />)}
       </div>
       <div className="relative z-10 mx-auto w-[min(65%,600px)] text-center">
         <h1 className="sr-only">Super! can do it all</h1>
@@ -68,7 +68,7 @@ export default function Services() {
         <span className="block h-24 w-px bg-super-red md:h-32" aria-hidden="true" />
         {SERVICES.map((service, index) => <div key={service.id} id={service.id} className="flex scroll-mt-24 flex-col items-center">
           <h2 className="sr-only">{service.title}</h2>
-          <img src={`/images/new-content/${lettering[index]}`} alt="" className="w-[min(60vw,280px)]" />
+          <img src={`/images/new-content/${lettering[index]}`} alt="" className="my-5 w-[min(60vw,280px)]" />
           {service.blurb && <p className="mt-2 max-w-[22rem] px-3 text-xs leading-relaxed text-ink/70 md:text-sm">{service.blurb}</p>}
           <span className="block h-28 w-px bg-super-red md:h-40" aria-hidden="true" />
         </div>)}

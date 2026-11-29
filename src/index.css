@@ -188,7 +188,8 @@ html {
 }
 .arc-photo { transition: scale 300ms ease; }
 @keyframes service-float {
-  50% { transform: translateY(-18px) rotate(2deg); }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(var(--travel), -24px, 0) rotate(3deg); }
 }
 .service-float {
   animation: service-float 7s ease-in-out infinite;

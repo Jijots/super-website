@@ -21,11 +21,10 @@ export default function HeroShowcase({ films }) {
     <div className="relative h-[62vh] min-h-[26rem] w-full overflow-hidden bg-ink md:h-[78vh] md:min-h-[30rem]">
       {slides.map((f, i) => (
         <div key={f.slug} className="absolute inset-0 transition-opacity duration-1000" style={{ opacity: i === film ? 1 : 0 }} aria-hidden="true">
-          {f.slug === "super-intro" && <img src={f.cover} alt="" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl" />}
           <img
             src={f.cover}
             alt=""
-            className={`absolute inset-0 h-full w-full ${f.slug === "super-intro" ? "object-contain" : "object-cover"}`}
+            className="absolute inset-0 h-full w-full object-cover"
             loading={i === 0 ? "eager" : "lazy"}
           />
         </div>
@@ -37,7 +36,7 @@ export default function HeroShowcase({ films }) {
       {/* The film, named plainly. Geo asked for normal Space Grotesk here, not
           the display face, so the lettering above stays the loud thing. */}
       {current?.slug === "super-intro" ? (
-        <span className="absolute bottom-8 left-6 text-xs font-bold uppercase tracking-[0.22em] text-paper md:left-10">
+        <span className="absolute bottom-5 left-5 text-[9px] font-medium uppercase tracking-[0.14em] text-paper/90 md:bottom-6 md:left-8 md:text-[10px]">
           This is not AI
         </span>
       ) : current && (
