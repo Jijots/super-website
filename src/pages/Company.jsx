@@ -65,7 +65,7 @@ function TeamCard({ member }) {
                 src={src}
                 alt={i === 0 ? member.name : ""}
                 aria-hidden={i !== 0}
-                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000"
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${member.slug === "carl-joseph-papa" ? "object-top" : ""}`}
                 style={{ opacity: i === photo ? 1 : 0 }}
                 loading={i === 0 ? "eager" : "lazy"}
               />
