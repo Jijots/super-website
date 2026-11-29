@@ -18,13 +18,13 @@ export default function HeroShowcase({ films }) {
   const current = slides[film];
 
   return (
-    <div className="relative h-[62vh] min-h-[26rem] w-full overflow-hidden bg-ink md:h-[78vh] md:min-h-[30rem]">
+    <div className="relative aspect-[4/5] w-full overflow-hidden bg-black md:aspect-video">
       {slides.map((f, i) => (
         <div key={f.slug} className="absolute inset-0 transition-opacity duration-1000" style={{ opacity: i === film ? 1 : 0 }} aria-hidden="true">
           <img
             src={f.cover}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+            className={`absolute inset-0 h-full w-full ${f.slug === "super-intro" ? "object-contain" : "object-cover"}`}
             loading={i === 0 ? "eager" : "lazy"}
           />
         </div>
