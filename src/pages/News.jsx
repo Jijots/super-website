@@ -35,12 +35,12 @@ function NewsGridCard({ article, index }) {
   const hasPhoto = Boolean(filmBySlug[article.project]?.cover);
   const imageCard = hasPhoto && index % 2 === 1;
   return (
-    <a href={article.url} target="_blank" rel="noreferrer" aria-label={`${article.title}, ${article.publication}`} className={`group relative flex aspect-square min-h-0 flex-col overflow-hidden border-r border-b border-super-red/70 transition-colors focus-visible:outline-4 focus-visible:outline-super-red ${imageCard ? "bg-ink" : "p-4 hover:bg-super-red/10 xl:p-6"}`}>
+    <a href={article.url} target="_blank" rel="noreferrer" aria-label={`${article.title}, ${article.publication}`} className={`group relative flex aspect-square min-h-0 flex-col overflow-hidden border-r border-b border-super-red/70 transition-colors focus-visible:outline-4 focus-visible:outline-super-red ${imageCard ? "bg-cream" : "p-4 hover:bg-super-red/10 xl:p-6"}`}>
       {imageCard ? <><NewsPhoto article={article} index={index} /><span className="absolute bottom-3 right-3 bg-super-red px-2 py-1 text-[10px] font-bold uppercase text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">Read article ↗</span></> : <>
-        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-super-red dark:text-cream">{article.publication} / {new Date(article.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-ink">{article.publication} / {new Date(article.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</p>
         <h2 className="mt-3 text-[clamp(0.95rem,1.5vw,1.5rem)] font-black uppercase leading-[1.08] tracking-tight text-super-red">{article.title}</h2>
-        {article.summary && <p className="mt-3 line-clamp-4 text-[clamp(0.7rem,1vw,0.875rem)] leading-snug text-super-red/85 dark:text-cream/85">{article.summary}</p>}
-        <span className="mt-auto pt-4 text-[10px] font-bold uppercase tracking-widest text-super-red dark:text-cream">Read article ↗</span>
+        {article.summary && <p className="mt-3 line-clamp-4 text-[clamp(0.7rem,1vw,0.875rem)] leading-snug text-ink/80">{article.summary}</p>}
+        <span className="mt-auto pt-4 text-[10px] font-bold uppercase tracking-widest text-ink">Read article ↗</span>
       </>}
     </a>
   );
@@ -57,10 +57,10 @@ export default function News() {
         <NewsCarousel items={news} />
       </div>
 
-      <div className="hidden bg-ink px-8 pb-20 pt-16 md:block xl:px-16">
+      <div className="hidden bg-cream px-8 pb-20 pt-16 md:block xl:px-16">
         <div className="mb-8 flex items-start justify-between">
           <h2 className="font-display text-7xl leading-none text-super-red xl:text-9xl">NEWS</h2>
-          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 pt-2 text-[10px] font-bold uppercase tracking-[0.15em] text-super-red dark:text-cream">
+          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2 pt-2 text-[10px] font-bold uppercase tracking-[0.15em] text-ink">
             <span>Follow us</span>
             {socials.map((social) => <a key={social.label} href={social.href} target="_blank" rel="noreferrer" className="underline underline-offset-4 transition-opacity hover:opacity-60">{social.label}</a>)}
           </div>
