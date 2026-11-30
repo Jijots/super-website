@@ -25,7 +25,7 @@ function Row({ project, index }) {
   const imageFirst = index % 2 === 0;
 
   const caption = (
-    <div className={`px-0 py-5 md:px-8 ${imageFirst ? "md:text-left" : "md:text-right"}`}>
+    <div className={`px-4 py-5 md:px-8 ${imageFirst ? "md:text-left" : "md:text-right"}`}>
       <h3 className="text-xl font-bold leading-tight text-super-red md:text-2xl">
         {project.title}
         {project.year ? ` (${project.year})` : ""}
@@ -37,7 +37,7 @@ function Row({ project, index }) {
   );
 
   return (
-    <div className="grid items-center border-b-2 border-super-red md:grid-cols-2">
+    <div className="grid items-center md:grid-cols-2 md:border-b-2 md:border-super-red">
       <div className={`relative aspect-video overflow-hidden border-super-red md:border-r-2 ${imageFirst ? "md:order-1" : "md:order-2 md:border-l-2 md:border-r-0"}`}><ProjectStill project={project} index={index} /></div>
       <div className={imageFirst ? "md:order-2" : "md:order-1"}>{caption}</div>
     </div>
@@ -86,7 +86,7 @@ export default function Projects() {
               )}
             </h2>
 
-            <div className="mt-4 border-x-2 border-t-2 border-super-red md:mt-0">
+            <div className="mt-4 space-y-7 md:mt-0 md:space-y-0 md:border-x-2 md:border-t-2 md:border-super-red">
               {items.map((p, i) =>
                 p.pending ? (
                   <Row key={p.slug} project={p} index={i} />
