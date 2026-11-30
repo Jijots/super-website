@@ -2,28 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { btsPhotos, collaborators, companyIntro, team } from "../data/team";
 
 const PHOTO_MS = 3200;
-const COLLAGE_MS = 3800;
+const COLLAGE_MS = 1200;
 
 const collageMoments = [
-  { image: btsPhotos[0], top: "STORIES", bottom: "IN MOTION" },
-  { image: btsPhotos[3], top: "MADE IN", bottom: "MANILA" },
+  "/images/new-content/company-layer-5.png",
+  "/images/new-content/on-set-crew.jpg",
+  "/images/new-content/patay-gutom-still.jpg",
+  "/images/new-content/post-production.jpg",
 ];
 
 function ChangingCollageContents({ active, mobile = false }) {
-  return collageMoments.map((moment, index) => (
-    <div
-      key={moment.top}
-      aria-hidden="true"
-      className={`pointer-events-none absolute z-[13] overflow-hidden bg-black transition-opacity duration-700 ${mobile ? "inset-x-[11%] bottom-[8%] top-[10%]" : "left-[53%] top-[25%] h-[56%] w-[33%]"}`}
-      style={{ opacity: active === index + 1 ? 1 : 0 }}
-    >
-      <img src={moment.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" loading="lazy" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20" />
-      <p className={`absolute inset-x-3 bottom-[10%] text-center font-display font-black uppercase leading-[0.85] text-paper ${mobile ? "text-[clamp(1.3rem,8vw,2rem)]" : "text-[clamp(1.5rem,3.2vw,4rem)]"}`}>
-        {moment.top}<br /><span className="text-super-red">{moment.bottom}</span>
-      </p>
-    </div>
-  ));
+  if (active === 0) {
+    return <img src={collageMoments[0]} alt="" aria-hidden="true" className={mobile ? "pointer-events-none absolute left-[-100%] top-[-2rem] z-[13] w-[200%] max-w-none" : "pointer-events-none absolute inset-0 z-[13] h-full w-full object-contain"} />;
+  }
+  return <img src={collageMoments[active]} alt="" aria-hidden="true" className={`pointer-events-none absolute z-[13] object-cover ${mobile ? "inset-x-[11%] bottom-[8%] top-[10%] h-[82%] w-[78%]" : "left-[53%] top-[25%] h-[56%] w-[33%]"}`} />;
 }
 
 // The card stays put in the grid: photos cross-fade on the front, and clicking
@@ -123,9 +115,9 @@ function OnSetArc({ photos }) {
       const width = stage.clientWidth;
       const mobile = width < 640;
       const cardWidth = mobile ? 100 : 184;
-      const radiusX = Math.max(0, (width - cardWidth) / 2 - (mobile ? 8 : 24));
-      const centerY = mobile ? 155 : 230;
-      const rise = mobile ? 66 : 132;
+      const radiusX = Math.max(0, (width - cardWidth) / 2);
+      const centerY = mobile ? 220 : 460;
+      const rise = mobile ? 165 : 340;
 
       cards.forEach((card, index) => {
         // Each photo travels across the upper half of an ellipse. It fades at
@@ -137,7 +129,7 @@ function OnSetArc({ photos }) {
         const y = centerY - depth * rise;
         card.style.left = `${x}px`;
         card.style.top = `${y}px`;
-        card.style.opacity = String(Math.min(1, depth * 2.4));
+        card.style.opacity = "1";
         card.style.zIndex = String(hoveredRef.current === index ? 100 : Math.round(depth * 20));
         card.style.transform = `translate(-50%, -50%) rotate(${(0.5 - phase) * 26}deg)`;
       });
@@ -149,8 +141,8 @@ function OnSetArc({ photos }) {
   }, [photos]);
 
   return (
-    <div className="mt-24 overflow-hidden px-2 py-10 md:px-10" aria-label="On set at Super!">
-      <div ref={stageRef} className="relative mx-auto h-64 max-w-6xl md:h-[25rem]">
+    <div className="mt-24 overflow-hidden py-10" aria-label="On set at Super!">
+      <div ref={stageRef} className="relative h-[19rem] w-full md:h-[34rem]">
         {photos.map((src, index) => (
           <div key={src} className="arc-card absolute w-25 md:w-46" onMouseEnter={() => { pausedRef.current = true; hoveredRef.current = index; }} onMouseLeave={() => { pausedRef.current = false; hoveredRef.current = -1; }}>
             <img src={src} alt={`Super! on set ${index + 1}`} className="arc-photo aspect-square w-full object-cover shadow-lg" loading="lazy" />
@@ -167,29 +159,29 @@ export default function Company() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setCollageMoment((moment) => (moment + 1) % 3), COLLAGE_MS);
+    const id = window.setInterval(() => setCollageMoment((moment) => (moment + 1) % collageMoments.length), COLLAGE_MS);
     return () => window.clearInterval(id);
   }, []);
 
   return (
     <section className="py-16">
       <div className="company-collage relative mx-auto hidden aspect-[1920/1018] w-full max-w-[1600px] overflow-hidden md:block" aria-label="Create something Super! collage">
-        <img src={btsPhotos[2]} alt="" className="absolute left-[55%] top-[16%] h-[31%] w-[15%] rotate-[-9deg] object-cover shadow-lg" style={{ zIndex: 5 }} />
-        <img src={btsPhotos[4]} alt="" className="absolute left-[73%] top-[47%] h-[30%] w-[15%] rotate-[8deg] object-cover shadow-lg" style={{ zIndex: 9 }} />
-        {Array.from({ length: 6 }, (_, index) => (
-          <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain transition-opacity duration-700" style={{ zIndex: index * 2 + 2, opacity: index === 5 && collageMoment !== 0 ? 0 : 1 }} />
+        {Array.from({ length: 5 }, (_, index) => (
+          <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain" style={{ zIndex: index * 2 + 2 }} />
         ))}
         <ChangingCollageContents active={collageMoment} />
       </div>
       <div className="mx-auto max-w-sm px-5 md:hidden" aria-label="Create something Super! collage">
         <img src="/images/new-content/company-create-mobile.png" alt="Create something" className="mx-auto mt-3 w-full" />
         <div className="relative mt-2 h-64 overflow-hidden">
-          <img src={btsPhotos[2]} alt="" className="absolute left-[20%] top-[8%] z-[5] h-28 w-24 -rotate-6 object-cover" />
-          <img src={btsPhotos[4]} alt="" className="absolute right-[14%] bottom-[4%] z-[9] h-28 w-24 rotate-6 object-cover" />
-          {Array.from({ length: 6 }, (_, index) => index > 0 && <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute left-[-100%] top-[-2rem] w-[200%] max-w-none transition-opacity duration-700" style={{ zIndex: index * 2 + 2, opacity: index === 5 && collageMoment !== 0 ? 0 : 1 }} />)}
+          {Array.from({ length: 5 }, (_, index) => index > 0 && <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute left-[-100%] top-[-2rem] w-[200%] max-w-none" style={{ zIndex: index * 2 + 2 }} />)}
           <ChangingCollageContents active={collageMoment} mobile />
-          <span aria-hidden="true" className="pointer-events-none absolute left-[2%] top-[33%] z-[14] font-mono text-5xl font-bold text-super-red">(</span>
-          <span aria-hidden="true" className="pointer-events-none absolute right-[2%] top-[33%] z-[14] font-mono text-5xl font-bold text-super-red">)</span>
+          <span aria-hidden="true" className="pointer-events-none absolute left-3 top-[24%] z-[14] h-24 w-6 overflow-hidden">
+            <img src="/images/new-content/company-layer-0.png" alt="" className="absolute -left-[340px] -top-[139px] w-[700px] max-w-none" />
+          </span>
+          <span aria-hidden="true" className="pointer-events-none absolute right-3 top-[24%] z-[14] h-24 w-6 overflow-hidden">
+            <img src="/images/new-content/company-layer-0.png" alt="" className="absolute -left-[638px] -top-[139px] w-[700px] max-w-none" />
+          </span>
         </div>
       </div>
 

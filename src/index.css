@@ -199,8 +199,8 @@ html {
 }
 
 @keyframes project-type-wave {
-  0%, 100% { letter-spacing: var(--base-space); transform: translateX(-1%); }
-  50% { letter-spacing: calc(var(--base-space) + 5px); transform: translateX(1%); }
+  0%, 100% { letter-spacing: var(--base-space); transform: translateX(-8%); }
+  50% { letter-spacing: calc(var(--base-space) + 2px); transform: translateX(-4%); }
 }
 .project-type-row { animation: project-type-wave 8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {

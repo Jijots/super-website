@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+hostinger/vendor
 dist
 dist-ssr
 *.local
@@ -20,6 +21,7 @@ dist-ssr
 *.pem
 *.key
 *.p12
+hostinger/config.php
 
 # Editor directories and files
 .vscode/*

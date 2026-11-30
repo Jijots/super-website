@@ -3,6 +3,5 @@
 import data from "./site.json";
 
 export const contactLabel = data.contactLabel;
-export const contactEmail = data.contactEmail;
 export const socials = data.socials;
 export const publications = data.publications;

@@ -25,12 +25,9 @@ export default function SiteEditor({ doc, onChange, onStageFile }) {
     <div className="space-y-6">
       <Panel title="Contact">
         <p className="mb-4 text-xs text-ink/50">
-          The Services page always shows the contact form layout. It stays disabled until a recipient address is confirmed; social links remain available. When an address is set, the form opens a draft in the visitor's email app.
+          The Services form sends inquiries directly after private mail settings are added on the hosting account. The recipient address is kept outside the public site manager.
         </p>
         <div className="grid gap-4 md:grid-cols-2">
-          <Field label="Email address">
-            <Input value={doc.contactEmail} onChange={set("contactEmail")} placeholder="hello@yourdomain" />
-          </Field>
           <Field label="Line above the form">
             <Input value={doc.contactLabel} onChange={set("contactLabel")} placeholder="Let's work together" />
           </Field>

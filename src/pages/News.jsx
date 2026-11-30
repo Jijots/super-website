@@ -6,37 +6,27 @@ import { projects } from "../data/projects";
 
 const filmBySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
-function NewsPhoto({ article, index }) {
+function NewsPhoto({ article, index, photoOrder }) {
   const film = filmBySlug[article.project];
   const images = [...new Set([film?.cover, ...(film?.stills ?? [])].filter(Boolean))];
-  const [active, setActive] = useState(0);
-  const [turning, setTurning] = useState(false);
+  const [active, setActive] = useState(photoOrder);
 
   useEffect(() => {
     if (images.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let swap;
-    let finish;
-    const timer = window.setInterval(() => {
-      setTurning(true);
-      swap = window.setTimeout(() => setActive((i) => (i + 1) % images.length), 350);
-      finish = window.setTimeout(() => setTurning(false), 700);
-    }, 4800 + index * 170);
-    return () => { window.clearInterval(timer); window.clearTimeout(swap); window.clearTimeout(finish); };
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % images.length), 3700 + index * 310);
+    return () => window.clearInterval(timer);
   }, [images.length, index]);
 
   if (!images.length) return null;
-  return <>
-    <img src={images[active]} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-    <img src={images[active]} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[350ms]" style={{ transform: turning ? "rotateY(90deg)" : "rotateY(0deg)" }} loading="lazy" />
-  </>;
+  return <img src={images[active % images.length]} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />;
 }
 
-function NewsGridCard({ article, index }) {
+function NewsGridCard({ article, index, photoOrder }) {
   const hasPhoto = Boolean(filmBySlug[article.project]?.cover);
   const imageCard = hasPhoto && index % 2 === 1;
   return (
     <a href={article.url} target="_blank" rel="noreferrer" aria-label={`${article.title}, ${article.publication}`} className={`group relative flex aspect-square min-h-0 flex-col overflow-hidden border-r border-b border-super-red/70 transition-colors focus-visible:outline-4 focus-visible:outline-super-red ${imageCard ? "bg-cream" : "p-4 hover:bg-super-red/10 xl:p-6"}`}>
-      {imageCard ? <><NewsPhoto article={article} index={index} /><span className="absolute bottom-3 right-3 bg-super-red px-2 py-1 text-[10px] font-bold uppercase text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">Read article ↗</span></> : <>
+      {imageCard ? <><NewsPhoto article={article} index={index} photoOrder={photoOrder} /><span className="absolute bottom-3 right-3 bg-super-red px-2 py-1 text-[10px] font-bold uppercase text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">Read article ↗</span></> : <>
         <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-ink">{article.publication} / {new Date(article.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</p>
         <h2 className="mt-3 text-[clamp(0.95rem,1.5vw,1.5rem)] font-black uppercase leading-[1.08] tracking-tight text-super-red">{article.title}</h2>
         {article.summary && <p className="mt-3 line-clamp-4 text-[clamp(0.7rem,1vw,0.875rem)] leading-snug text-ink/80">{article.summary}</p>}
@@ -47,6 +37,7 @@ function NewsGridCard({ article, index }) {
 }
 
 export default function News() {
+  const photoCounts = {};
   return (
     <section className="py-16 md:py-0">
       <h1 className="px-6 text-5xl font-bold uppercase tracking-tight text-super-red md:sr-only">
@@ -66,7 +57,11 @@ export default function News() {
           </div>
         </div>
         <div className="grid grid-cols-3 border-l border-t border-super-red/70">
-        {news.map((article, index) => <NewsGridCard key={article.url} article={article} index={index} />)}
+        {news.map((article, index) => {
+          const photoOrder = photoCounts[article.project] ?? 0;
+          if (index % 2 === 1) photoCounts[article.project] = photoOrder + 1;
+          return <NewsGridCard key={article.url} article={article} index={index} photoOrder={photoOrder} />;
+        })}
         </div>
       </div>
 
