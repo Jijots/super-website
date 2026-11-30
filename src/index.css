@@ -187,15 +187,15 @@ html {
   .arc-card:hover .arc-photo { scale: 1.18; }
 }
 .arc-photo { transition: scale 300ms ease; }
-@keyframes service-float {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
-  50% { transform: translate3d(var(--travel), -24px, 0) rotate(3deg); }
+@keyframes service-photo-pass {
+  from { transform: translate3d(calc(-100% - 160px), 0, 0); }
+  to { transform: translate3d(calc(100% + 160px), 0, 0); }
 }
-.service-float {
-  animation: service-float 7s ease-in-out infinite;
+.service-photo-pass {
+  animation: service-photo-pass 12s linear both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .service-float { animation: none; }
+  .service-photo-pass { animation: none; }
 }
 
 @keyframes project-type-wave {

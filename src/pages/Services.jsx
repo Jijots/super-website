@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { SERVICES, servicePhotos } from "../data/services";
 import { contactLabel, socials } from "../data/site";
 
@@ -74,12 +74,10 @@ function ContactForm() {
 }
 
 export default function Services() {
-  const touchStart = useRef(null);
-  const [shift, setShift] = useState(0);
   return <main className="overflow-hidden">
-    <section className="relative mx-auto max-w-[1500px] px-4 pt-32 md:pt-48" onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }} onTouchMove={(event) => { if (touchStart.current === null) return; setShift(Math.max(-30, Math.min(30, (event.touches[0].clientX - touchStart.current) * 0.2))); }} onTouchEnd={() => { touchStart.current = null; setShift(0); }}>
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[980px] md:h-[1550px]" aria-hidden="true">
-        {servicePhotos.map((src, index) => <img key={src} src={src} alt="" className={`service-float absolute h-18 w-14 border-0 object-cover ring-0 md:h-40 md:w-32 ${placements[index % placements.length]}`} style={{ "--travel": index % 2 ? "max(-40vw, -500px)" : "min(40vw, 500px)", animationDelay: `${index * -2.7}s`, animationDuration: `${16 + index % 3 * 3}s`, translate: `${index % 2 ? -shift : shift}px 0` }} loading="lazy" />)}
+    <section className="relative mx-auto max-w-[1500px] px-4 pt-32 md:pt-48">
+      <div className="service-photo-pass pointer-events-none absolute inset-x-0 top-0 z-20 h-[980px] md:h-[1550px]" aria-hidden="true">
+        {servicePhotos.map((src, index) => <img key={src} src={src} alt="" className={`absolute h-18 w-14 border-0 object-cover ring-0 md:h-40 md:w-32 ${placements[index % placements.length]}`} style={{ rotate: `${index % 2 ? 4 : -4}deg` }} loading="lazy" />)}
       </div>
       <div className="relative z-10 mx-auto w-[min(65%,600px)] text-center">
         <h1 className="sr-only">Super! can do it all</h1>
