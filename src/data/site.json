@@ -1,6 +1,6 @@
 {
   "contactLabel": "Let's work together",
-  "contactEmail": "",
+  "contactEmail": "geo@super-ent.com",
   "socials": [
     {
       "label": "Instagram",
@@ -11,8 +11,16 @@
       "href": "https://www.facebook.com/share/1GMq1PUNon/?mibextid=wwXIfr"
     },
     {
+      "label": "X",
+      "href": "https://x.com/_super_ent"
+    },
+    {
       "label": "TikTok",
-      "href": "https://vt.tiktok.com/ZSXFLMXF2/"
+      "href": "https://www.tiktok.com/@_super_ent"
+    },
+    {
+      "label": "Threads",
+      "href": "https://www.threads.com/@_super_ent"
     }
   ],
   "publications": []

@@ -46,7 +46,7 @@ function ContactForm() {
     </form>
     {notice && <p role="status" className="mt-4 text-center text-xs text-ink/70">{notice}</p>}
     <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-      {socials.filter((item) => item.label === "Facebook" || item.label === "Instagram").map((item) => <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="text-xs font-bold uppercase text-super-red underline underline-offset-4">{item.label}</a>)}
+      {socials.map((item) => <a key={item.label} href={item.href} target="_blank" rel="noreferrer" className="text-xs font-bold uppercase text-super-red underline underline-offset-4">{item.label}</a>)}
     </div>
   </section>;
 }
