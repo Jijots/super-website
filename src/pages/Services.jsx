@@ -81,10 +81,11 @@ export default function Services() {
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[980px] md:h-[1550px]" aria-hidden="true">
         {servicePhotos.map((src, index) => <img key={src} src={src} alt="" className={`service-float absolute h-18 w-14 border-0 object-cover ring-0 md:h-40 md:w-32 ${placements[index % placements.length]}`} style={{ "--travel": index % 2 ? "max(-40vw, -500px)" : "min(40vw, 500px)", animationDelay: `${index * -2.7}s`, animationDuration: `${16 + index % 3 * 3}s`, translate: `${index % 2 ? -shift : shift}px 0` }} loading="lazy" />)}
       </div>
-      <h1 className="relative z-10 mx-auto max-w-[900px] px-4 text-center font-sans font-bold uppercase leading-[0.95] tracking-tight text-super-red">
-        <span className="block text-[clamp(3.5rem,11vw,9rem)]">Super!</span>
-        <span className="mt-2 block text-[clamp(2.25rem,6.5vw,5.5rem)]">Can do it all!</span>
-      </h1>
+      <div className="relative z-10 mx-auto w-[min(65%,600px)] text-center">
+        <h1 className="sr-only">Super! can do it all</h1>
+        <img src="/images/new-content/services-super.png" alt="" className="block w-full" />
+        <img src="/images/new-content/services-can-do.png" alt="" className="-mt-[2%] block w-full" />
+      </div>
       <div className="relative z-10 mx-auto mt-2 flex max-w-[520px] flex-col items-center text-center">
         <span className="block h-24 w-px bg-super-red md:h-32" aria-hidden="true" />
         {SERVICES.map((service) => <div key={service.id} id={service.id} className="flex scroll-mt-24 flex-col items-center">
