@@ -188,14 +188,17 @@ html {
 }
 .arc-photo { transition: scale 300ms ease; }
 @keyframes service-photo-pass {
-  from { transform: translate3d(calc(-100% - 160px), 0, 0); }
-  to { transform: translate3d(calc(100% + 160px), 0, 0); }
+  from { transform: translate3d(calc(-150vw - 100%), 0, 0); visibility: visible; }
+  to { transform: translate3d(calc(150vw + 100%), 0, 0); visibility: hidden; }
 }
 .service-photo-pass {
-  animation: service-photo-pass 12s linear both;
+  animation: service-photo-pass 20s linear both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .service-photo-pass { animation: none; }
+  .service-photo-pass { animation: none; transform: none; }
+  .service-photo-pass:nth-child(odd) { left: 8%; }
+  .service-photo-pass:nth-child(even) { left: auto; right: 8%; }
+  .service-photo-pass:nth-child(n+5) { display: none; }
 }
 
 @keyframes project-type-wave {

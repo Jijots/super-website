@@ -2,11 +2,23 @@ import { useEffect, useState } from "react";
 import { SERVICES, servicePhotos } from "../data/services";
 import { contactLabel, socials } from "../data/site";
 
-const placements = [
-  "left-[8%] top-[3%]", "right-[9%] top-[8%]", "left-[-3%] top-[29%]",
-  "right-[-2%] top-[36%]", "left-[-2%] top-[55%]", "right-[-2%] top-[61%]",
-  "left-[3%] top-[79%]", "right-[5%] top-[86%]",
+const photoPass = [
+  { top: "3%", delay: -14, angle: -7, size: "w-28 md:w-60" },
+  { top: "16%", delay: -11, angle: 5, size: "w-24 md:w-48" },
+  { top: "30%", delay: -8, angle: -4, size: "w-28 md:w-56" },
+  { top: "43%", delay: -5, angle: 7, size: "w-24 md:w-52" },
+  { top: "9%", delay: 0, angle: -6, size: "w-28 md:w-56" },
+  { top: "25%", delay: 4, angle: 4, size: "w-24 md:w-48" },
+  { top: "39%", delay: 8, angle: -5, size: "w-28 md:w-60" },
+  { top: "54%", delay: 12, angle: 6, size: "w-24 md:w-52" },
 ];
+
+function PassingPhoto({ src, photo }) {
+  const [exited, setExited] = useState(false);
+  if (exited) return null;
+
+  return <img src={src} alt="" className={`service-photo-pass absolute left-1/2 aspect-[4/3] border-0 object-cover ring-0 ${photo.size}`} style={{ top: photo.top, rotate: `${photo.angle}deg`, animationDelay: `${photo.delay}s` }} onAnimationEnd={() => setExited(true)} loading="eager" />;
+}
 
 function ContactForm() {
   const [name, setName] = useState("");
@@ -76,8 +88,8 @@ function ContactForm() {
 export default function Services() {
   return <main className="overflow-hidden">
     <section className="relative mx-auto max-w-[1500px] px-4 pt-32 md:pt-48">
-      <div className="service-photo-pass pointer-events-none absolute inset-x-0 top-0 z-20 h-[980px] md:h-[1550px]" aria-hidden="true">
-        {servicePhotos.map((src, index) => <img key={src} src={src} alt="" className={`absolute h-18 w-14 border-0 object-cover ring-0 md:h-40 md:w-32 ${placements[index % placements.length]}`} style={{ rotate: `${index % 2 ? 4 : -4}deg` }} loading="lazy" />)}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[980px] md:h-[1550px]" aria-hidden="true">
+        {servicePhotos.map((src, index) => <PassingPhoto key={src} src={src} photo={photoPass[index % photoPass.length]} />)}
       </div>
       <div className="relative z-10 mx-auto w-[min(65%,600px)] text-center">
         <h1 className="sr-only">Super! can do it all</h1>
