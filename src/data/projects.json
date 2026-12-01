@@ -336,8 +336,19 @@
       "tag": "Short Film",
       "country": "Philippines",
       "director": "Lauviah Caliboso",
-      "cover": null,
-      "stills": [],
+      "cover": "/images/projects/ours-was-a-timeless-night-burning/01.webp",
+      "stills": [
+        "/images/projects/ours-was-a-timeless-night-burning/01.webp",
+        "/images/projects/ours-was-a-timeless-night-burning/02.webp",
+        "/images/projects/ours-was-a-timeless-night-burning/03.webp",
+        "/images/projects/ours-was-a-timeless-night-burning/04.webp",
+        "/images/projects/ours-was-a-timeless-night-burning/05.webp",
+        "/images/projects/ours-was-a-timeless-night-burning/06.webp",
+        "/images/projects/ours-was-a-timeless-night-burning/07.webp",
+        "/images/projects/ours-was-a-timeless-night-burning/08.webp",
+        "/images/projects/ours-was-a-timeless-night-burning/09.webp",
+        "/images/projects/ours-was-a-timeless-night-burning/10.webp"
+      ],
       "credits": [
         {
           "label": "Production Companies",
@@ -388,7 +399,7 @@
         "Lokal Shorts, QCinema International Film Festival 2025",
         "Finalist, VIPA International Film Festival 2026"
       ],
-      "pending": true
+      "pending": false
     },
     {
       "slug": "citys-laundry-and-taxes",

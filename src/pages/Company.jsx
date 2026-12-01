@@ -5,17 +5,19 @@ const PHOTO_MS = 3200;
 const COLLAGE_MS = 1200;
 
 const collageMoments = [
+  "/images/new-content/company-layer-1.png",
   "/images/new-content/company-layer-5.png",
-  "/images/new-content/on-set-crew.jpg",
-  "/images/new-content/patay-gutom-still.jpg",
-  "/images/new-content/post-production.jpg",
+  "/images/new-content/company-statement.png",
 ];
 
 function ChangingCollageContents({ active, mobile = false }) {
-  if (active === 0) {
-    return <img src={collageMoments[0]} alt="" aria-hidden="true" className={mobile ? "pointer-events-none absolute left-[-100%] top-[-2rem] z-[13] w-[200%] max-w-none" : "pointer-events-none absolute inset-0 z-[13] h-full w-full object-contain"} />;
-  }
-  return <img src={collageMoments[active]} alt="" aria-hidden="true" className={`pointer-events-none absolute z-[13] object-cover ${mobile ? "inset-x-[11%] bottom-[8%] top-[10%] h-[82%] w-[78%]" : "left-[53%] top-[25%] h-[56%] w-[33%]"}`} />;
+  const statement = active === 2;
+  const className = mobile
+    ? "absolute inset-0 z-[13] h-full w-full object-contain"
+    : statement
+      ? "absolute left-[54%] top-[24%] z-[13] w-[32%]"
+      : "absolute inset-0 z-[13] h-full w-full object-contain";
+  return <img key={active} src={collageMoments[active]} alt="" aria-hidden="true" className={`pointer-events-none ${className}`} />;
 }
 
 // The card stays put in the grid: photos cross-fade on the front, and clicking
@@ -166,15 +168,12 @@ export default function Company() {
   return (
     <section className="py-16">
       <div className="company-collage relative mx-auto hidden aspect-[1920/1018] w-full max-w-[1600px] overflow-hidden md:block" aria-label="Create something Super! collage">
-        {Array.from({ length: 5 }, (_, index) => (
-          <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain" style={{ zIndex: index * 2 + 2 }} />
-        ))}
+        <img src="/images/new-content/company-layer-0.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-contain" />
         <ChangingCollageContents active={collageMoment} />
       </div>
       <div className="mx-auto max-w-sm px-5 md:hidden" aria-label="Create something Super! collage">
         <img src="/images/new-content/company-create-mobile.png" alt="Create something" className="mx-auto mt-3 w-full" />
         <div className="relative mt-2 h-64 overflow-hidden">
-          {Array.from({ length: 5 }, (_, index) => index > 0 && <img key={index} src={`/images/new-content/company-layer-${index}.png`} alt="" aria-hidden="true" className="absolute left-[-100%] top-[-2rem] w-[200%] max-w-none" style={{ zIndex: index * 2 + 2 }} />)}
           <ChangingCollageContents active={collageMoment} mobile />
           <span aria-hidden="true" className="pointer-events-none absolute left-3 top-[24%] z-[14] h-24 w-6 overflow-hidden">
             <img src="/images/new-content/company-layer-0.png" alt="" className="absolute -left-[340px] -top-[139px] w-[700px] max-w-none" />

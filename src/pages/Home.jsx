@@ -84,7 +84,12 @@ export default function Home() {
               at the Berlin International Film Festival 2025.
             </>,
             <>
-              Super! continues to develop innovative projects, including Sentinel, a
+              Super’s first feature film <span className="text-super-red">2 Valid IDs</span>,
+              a social drama competing in Mar del Plata IFF 2026, is the
+              highest-grossing Filipino independent film of 2026.
+            </>,
+            <>
+              Super! continues to develop innovative projects, including <span className="text-super-red">Sentinel</span>, a
               rotoscope animation selected for IFFR CineMart 2025 and the Berlinale
               Talent Project Market 2025. Super! remains dedicated to championing new
               perspectives and groundbreaking storytelling.
