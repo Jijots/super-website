@@ -2,6 +2,37 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CATEGORIES, projects } from "../data/projects";
 
+const spiralPath = Array.from({ length: 601 }, (_, i) => {
+  const angle = (i / 600) * Math.PI * 12;
+  const radius = 345 - 8.2 * angle;
+  const x = 500 + radius * Math.cos(angle);
+  const y = 380 + radius * Math.sin(angle);
+  return `${i === 0 ? "M" : "L"}${x.toFixed(2)},${y.toFixed(2)}`;
+}).join(" ");
+
+function ProjectsSpiral() {
+  return (
+    <div
+      className="projects-spiral relative mt-24 aspect-[4/5] overflow-hidden bg-black md:aspect-[16/9]"
+      role="img"
+      aria-label="Create something Super! in a rotating text spiral"
+    >
+      <svg className="projects-spiral-art h-full w-full" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><path id="projects-spiral-path" d={spiralPath} /></defs>
+        <text className="font-sans text-[46px] font-bold uppercase" letterSpacing="2">
+          <textPath href="#projects-spiral-path">
+            {Array.from({ length: 24 }, (_, i) => (
+              <tspan key={i} fill={i % 3 === 0 ? "var(--color-super-red)" : "var(--color-paper)"}>
+                CREATE SOMETHING SUPER! ·
+              </tspan>
+            ))}
+          </textPath>
+        </text>
+      </svg>
+    </div>
+  );
+}
+
 function ProjectStill({ project, index }) {
   const images = [...new Set([project.cover, ...(project.stills ?? [])].filter(Boolean))];
   const [active, setActive] = useState(0);
@@ -101,13 +132,7 @@ export default function Projects() {
         );
       })}
 
-      <div className="mt-24 overflow-hidden bg-cream py-8 font-sans" aria-hidden="true">
-        {Array.from({ length: 20 }, (_, i) => (
-          <div key={i} className="project-type-row w-max whitespace-nowrap text-[clamp(1rem,2.35vw,2.2rem)] font-bold uppercase leading-[1.32] text-super-red" style={{ "--base-space": "0.2em", animationDelay: `${i * -0.26}s` }}>
-            CREATE SOMETHING SUPER! CREATE SOMETHING SUPER! CREATE SOMETHING SUPER! CREATE SOMETHING SUPER! CREATE SOMETHING SUPER!
-          </div>
-        ))}
-      </div>
+      <ProjectsSpiral />
     </section>
   );
 }

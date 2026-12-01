@@ -201,11 +201,13 @@ html {
   .service-photo-pass:nth-child(n+5) { display: none; }
 }
 
-@keyframes project-type-wave {
-  0%, 100% { letter-spacing: var(--base-space); transform: translateX(-8%); }
-  50% { letter-spacing: calc(var(--base-space) + 2px); transform: translateX(-4%); }
+@keyframes projects-spiral-turn {
+  to { transform: rotate(360deg); }
 }
-.project-type-row { animation: project-type-wave 8s ease-in-out infinite; }
+.projects-spiral-art {
+  animation: projects-spiral-turn 28s linear infinite;
+  transform-origin: center;
+}
 @media (prefers-reduced-motion: reduce) {
-  .project-type-row { animation: none; letter-spacing: var(--base-space); }
+  .projects-spiral-art { animation: none; }
 }
